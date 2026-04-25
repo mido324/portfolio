@@ -1,6 +1,6 @@
 function Contact() {
   const [copied, setCopied] = useState(false);
-  const email = 'mohammed.alfoazi@protonmail.com';
+  const email = 'rm214@protonmail.com';
   const copy = () => {
     navigator.clipboard?.writeText(email);
     setCopied(true);

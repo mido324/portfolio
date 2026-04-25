@@ -8,9 +8,10 @@ function About() {
             <span style={{ fontFamily:'var(--display)', letterSpacing:'.04em' }}>WEARS THE BAND.</span>
           </h2>
           <div style={{ marginTop:36, display:'grid', gap:18, fontFamily:'var(--mono)', fontSize:14, lineHeight:1.65, color:'var(--ink-dim)', maxWidth:620 }}>
-            <p><span style={{color:'var(--term)'}}>{`>`}</span> I build software the way <span style={{color:'var(--saffron)'}}>Modrić plays the midfield</span>: patient on the ball, ruthless when the lane opens, always two passes ahead of where you think the ball is going.</p>
-            <p><span style={{color:'var(--term)'}}>{`>`}</span> I started on a beat-up ThinkPad running Arch and a clone of Football Manager. I haven't really stopped since.</p>
-            <p><span style={{color:'var(--term)'}}>{`>`}</span> I care about <i>readable diffs</i>, <i>fast feedback loops</i>, and <i>the away end</i>. In that order, depending on the day.</p>
+            <p><span style={{color:'var(--term)'}}>{`>`}</span> Ex football player. Linguist. Programmer.</p>
+            <p><span style={{color:'var(--term)'}}>{`>`}</span> I am Mohammed Alfoazi, and I build software with the same mindset I brought to football: discipline, focus, and execution under pressure. The pitch taught me how to read movement, make decisions fast, and stay consistent when the game gets hard.</p>
+            <p><span style={{color:'var(--term)'}}>{`>`}</span> Language gave me another edge. As a linguist, I care about clarity, nuance, and meaning. That shows up in my work through clean interfaces, bilingual experiences, and products that communicate well with real users.</p>
+            <p><span style={{color:'var(--term)'}}>{`>`}</span> Today, I combine both worlds in code. I design and ship practical web apps, AI-powered tools, and systems that are fast, reliable, and built for everyday use. I am here to build products that perform, communicate, and deliver.</p>
           </div>
 
           <div className="reveal" style={{

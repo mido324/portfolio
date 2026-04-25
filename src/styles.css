@@ -72,7 +72,15 @@ h2{font-size:clamp(48px, 7vw, 120px)}
 .btn.primary::before{background:var(--purple-2)}
 .btn.primary:hover{color:#fff;border-color:var(--purple-2)}
 
-.cursor{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:difference}
+.cursor{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:9999;
+  filter:drop-shadow(0 0 6px rgba(0,0,0,.45));
+  will-change:transform, opacity;
+}
 .cursor svg{display:block}
 
 @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }

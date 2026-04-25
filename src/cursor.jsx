@@ -1,15 +1,15 @@
 function Cursor({ style }) {
   const ref = useRef(null);
   const [hidden, setHidden] = useState(true);
-  const [scale, setScale] = useState(1);
+  const scaleRef = useRef(1);
 
   useEffect(() => {
     if (style === 'off') { document.body.classList.remove('cursor-custom'); return; }
     document.body.classList.add('cursor-custom');
     let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
     const onMove = (e) => { tx = e.clientX; ty = e.clientY; setHidden(false); };
-    const onDown = () => setScale(0.7);
-    const onUp = () => setScale(1);
+    const onDown = () => { scaleRef.current = 0.82; };
+    const onUp = () => { scaleRef.current = 1; };
     const onLeave = () => setHidden(true);
     addEventListener('mousemove', onMove);
     addEventListener('mousedown', onDown);
@@ -17,8 +17,11 @@ function Cursor({ style }) {
     document.addEventListener('mouseleave', onLeave);
     let raf;
     const loop = () => {
-      x += (tx - x) * 0.25; y += (ty - y) * 0.25;
-      if (ref.current) ref.current.style.transform = `translate(${x}px, ${y}px) translate(-50%,-50%) scale(${scale})`;
+      x += (tx - x) * 0.2;
+      y += (ty - y) * 0.2;
+      if (ref.current) {
+        ref.current.style.transform = `translate(${x}px, ${y}px) translate(-50%,-50%) scale(${scaleRef.current})`;
+      }
       raf = requestAnimationFrame(loop);
     };
     loop();
@@ -30,11 +33,19 @@ function Cursor({ style }) {
       document.removeEventListener('mouseleave', onLeave);
       document.body.classList.remove('cursor-custom');
     };
-  }, [style, scale]);
+  }, [style]);
 
   if (style === 'off') return null;
   return (
-    <div ref={ref} className="cursor" style={{ opacity: hidden ? 0 : 1, transition: 'opacity .2s, transform .04s linear' }}>
+    <div
+      ref={ref}
+      className="cursor"
+      style={{
+        opacity: hidden ? 0 : 0.82,
+        transition: 'opacity .2s ease',
+        mixBlendMode: style === 'ball' ? 'difference' : 'normal',
+      }}
+    >
       {style === 'ball' && (
         <svg width="34" height="34" viewBox="0 0 34 34">
           <circle cx="17" cy="17" r="15" fill="#fff" stroke="#000" strokeWidth="1" />
